@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:news_ieee/news_screen.dart';
+import 'package:news_ieee/features/home/screens/news_screen.dart';
 
 void main() {
   runApp(const MyApp());
