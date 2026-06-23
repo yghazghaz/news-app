@@ -25,11 +25,13 @@ class _NewsScreenState extends State<NewsScreen> {
       isLoading = true;
     });
     final result = await HomeApi.evreyThing();
+    print("$result 23456789");
     isLoading = false;
     switch (result) {
       case ApiSuccess<ApiNew>():
         newsList = result.data.articles ?? [];
-        print(newsList[0].title);
+
+        print("${newsList[0].title}asssssssssssssssssssss");
       case ApiError<ApiNew>():
         Container(child: Text(result.failure));
     }
@@ -62,7 +64,6 @@ class _NewsScreenState extends State<NewsScreen> {
                         MaterialPageRoute(
                           builder: (context) => WebViewScreen(
                             url: newsList[index].url ?? 'https://newsapi.org',
-                            title: newsList[index].title ?? 'News',
                           ),
                         ),
                       );
