@@ -14,7 +14,7 @@ abstract class HomeApi {
     try {
       Uri url = Uri.https("newsapi.org", '/v2/everything', {
         "q": "tesla",
-        "from": "2026-05-22",
+        "from": "2026-05-23",
         "sortBy": "publishedAt",
         "apiKey": "3bd2a2efcda3441db2b91793f2af248c",
       });

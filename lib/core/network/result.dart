@@ -1,4 +1,3 @@
-import '../error/failure.dart';
 
 sealed class ApiResult<T> {}
 
