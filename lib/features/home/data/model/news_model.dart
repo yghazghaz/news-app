@@ -1,11 +1,11 @@
-class ApiNew {
+class ApiModel {
   String? status;
   int? totalResults;
   List<Articles>? articles;
 
-  ApiNew({this.articles, this.status, this.totalResults});
+  ApiModel({this.articles, this.status, this.totalResults});
 
-  ApiNew.fromJson(var json) {
+  ApiModel.fromJson(var json) {
     status = json["status"];
     totalResults = json["totalResults"];
     if (json["articles"] != null) {

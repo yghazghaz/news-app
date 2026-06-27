@@ -18,8 +18,11 @@ class _NewsScreenState extends State<NewsScreen> {
     super.initState();
   }
 
+  bool network = true;
   List<Articles> newsList = [];
   bool isLoading = false;
+  String? error;
+
   _getNews() async {
     setState(() {
       isLoading = true;
@@ -28,12 +31,13 @@ class _NewsScreenState extends State<NewsScreen> {
     print("$result 23456789");
     isLoading = false;
     switch (result) {
-      case ApiSuccess<ApiNew>():
+      case ApiSuccess<ApiModel>():
         newsList = result.data.articles ?? [];
 
         print("${newsList[0].title}asssssssssssssssssssss");
-      case ApiError<ApiNew>():
-        Container(child: Text(result.failure));
+      case ApiError<ApiModel>():
+        network = false;
+        error = result.failure.toString();
     }
     setState(() {});
   }
@@ -44,7 +48,8 @@ class _NewsScreenState extends State<NewsScreen> {
         ? Scaffold(
             body: Center(child: CircularProgressIndicator(color: Colors.black)),
           )
-        : Scaffold(
+        : network
+        ? Scaffold(
             backgroundColor: Colors.white,
             appBar: AppBar(
               backgroundColor: Colors.blue,
@@ -100,6 +105,11 @@ class _NewsScreenState extends State<NewsScreen> {
                   );
                 },
               ),
+            ),
+          )
+        : Scaffold(
+            body: Center(
+              child: Container(child: Text("Network Failed try again")),
             ),
           );
   }

@@ -1,4 +1,3 @@
-
 sealed class ApiResult<T> {}
 
 class ApiSuccess<T> extends ApiResult<T> {
